@@ -25,7 +25,8 @@ once a token is set):
 
 With no WiFi configured, or after 60 s without a connection, the board opens an access point
 named after its hostname (`psxpsu-<chip id>` by default); the page at http://192.168.4.1/ sets
-the network. Later updates go over WiFi (`pio run -t upload --upload-port <host>`).
+the network. The ESP8266 radio is 2.4 GHz only. Later updates go over WiFi
+(`pio run -t upload --upload-port <host>`).
 
 An ESP reset always drops the console rail briefly: IO5 floats during reset and the board pulls
 ENABLE low.
@@ -37,3 +38,7 @@ ENABLE low.
 
 First flash over J7 with J6 FLASH bridged at power-up:
 `esptool.py --port <port> write_flash 0x0 .pio/build/psxpsu2/firmware.bin`.
+
+This firmware has not run on a board yet. On the one rev B board tried so far, the boot log shows
+download mode with J6 bridged, but the ROM loader did not answer esptool at any of ten baud rates
+from 2400 to 921600.
