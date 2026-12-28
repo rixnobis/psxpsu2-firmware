@@ -1,2 +1,4 @@
 .pio/
 test/host/test_host
+compile_commands.json
+.cache/

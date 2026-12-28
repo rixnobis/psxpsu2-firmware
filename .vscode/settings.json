@@ -1,0 +1,4 @@
+{
+    "clangd.arguments": ["--query-driver=**/xtensa-*-g*"],
+    "C_Cpp.intelliSenseEngine": "disabled"
+}
