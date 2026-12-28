@@ -36,6 +36,9 @@ ENABLE low.
     pio run                 # .pio/build/psxpsu2/firmware.bin
     make -C test/host       # host tests of the power, reset, config, API and bridge logic
 
+For clangd, run `pio run -t compiledb`, which writes `compile_commands.json`, and start it with
+`--query-driver=**/xtensa-*-g*`, as `.vscode/` does. The host tests need neither.
+
 First flash over J7 with J6 FLASH bridged at power-up:
 `esptool.py --port <port> write_flash 0x0 .pio/build/psxpsu2/firmware.bin`.
 

@@ -1,0 +1,5 @@
+# The flags come from `pio run -t compiledb`, and these are the ones clang does not know.
+If:
+  PathExclude: test/host/.*
+CompileFlags:
+  Remove: [-mlongcalls, -mtext-section-literals, -free, -fipa-pta]
